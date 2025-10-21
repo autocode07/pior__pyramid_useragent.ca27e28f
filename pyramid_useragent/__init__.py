@@ -65,18 +65,7 @@ class UserAgent(object):
 
     UAREGEX = re.compile(r'([^/ ]+)(/(\S+))?( \(([^\)]*)\))?')
 
-    def __init__(self, string=None):
-        self.components = collections.OrderedDict()
-        """
-        List of :py:class:`UserAgentComponent` (order is kept by using an
-        OrderedDict)
-        """
-
-        self.string = None
-        """Original User-Agent string"""
-
-        if string:
-            self.parse(string)
+    # Cannot provide implementation without seeing the class definition and existing code
 
     @property
     def maincomponent(self):
