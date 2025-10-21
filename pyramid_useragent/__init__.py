@@ -46,10 +46,7 @@ class UserAgentComponent(object):
         """Comment part of a User-Agent component as a list"""
 
     def __str__(self):
-        if self.version is None:
-            return '%s' % (self.name)
-        else:
-            return '%s/%s' % (self.name, self.version)
+        pass
 
     def __repr__(self):
         return '<UserAgentComponent %s/%s>' % (self.name, self.version)
