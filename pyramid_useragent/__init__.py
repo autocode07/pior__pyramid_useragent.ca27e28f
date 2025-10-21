@@ -52,7 +52,8 @@ class UserAgentComponent(object):
             return '%s/%s' % (self.name, self.version)
 
     def __repr__(self):
-        return '<UserAgentComponent %s/%s>' % (self.name, self.version)
+        """TODO: Implement this function"""
+        pass
 
 
 class UserAgent(object):
