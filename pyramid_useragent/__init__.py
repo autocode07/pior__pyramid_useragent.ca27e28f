@@ -81,8 +81,6 @@ class UserAgent(object):
     @property
     def maincomponent(self):
         """Most significant :py:class:`UserAgentComponent`"""
-        if len(self.components) >= 1:
-            return self.components.values()[0]
 
     def parse(self, string):
         """Parse a User-Agent string"""
