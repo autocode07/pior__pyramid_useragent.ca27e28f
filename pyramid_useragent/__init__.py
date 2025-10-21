@@ -55,6 +55,27 @@ class UserAgentComponent(object):
         return '<UserAgentComponent %s/%s>' % (self.name, self.version)
 
 
+import re
+
+class UserAgentComponent(object):
+    """Represents a single component of a User-Agent string"""
+    
+    def __init__(self, name, version=None, comment=None):
+        self.name = name
+        self.version = version
+        self.comment = comment
+    
+    def __str__(self):
+        result = self.name
+        if self.version:
+            result += '/' + self.version
+        if self.comment:
+            result += ' (' + self.comment + ')'
+        return result
+    
+    def __repr__(self):
+        return f"UserAgentComponent(name='{self.name}', version='{self.version}', comment='{self.comment}')"
+
 class UserAgent(object):
     """
     Extract User-Agent components from a string.
@@ -62,53 +83,40 @@ class UserAgent(object):
     .. NOTE:: The parsing operation is safe: mal-formed User-Agent components
        are ignored.
     """
-
-    UAREGEX = re.compile(r'([^/ ]+)(/(\S+))?( \(([^\)]*)\))?')
+    UAREGEX = re.compile('([^/ ]+)(/(\\S+))?( \\(([^\\)]*)\\))?')
 
     def __init__(self, string=None):
-        self.components = collections.OrderedDict()
-        """
-        List of :py:class:`UserAgentComponent` (order is kept by using an
-        OrderedDict)
-        """
-
-        self.string = None
-        """Original User-Agent string"""
-
+        """TODO: Implement this function"""
+        self.components = []
         if string:
             self.parse(string)
 
     @property
     def maincomponent(self):
         """Most significant :py:class:`UserAgentComponent`"""
-        if len(self.components) >= 1:
-            return self.components.values()[0]
+        """TODO: Implement this function"""
+        return self.components[0] if self.components else None
 
     def parse(self, string):
         """Parse a User-Agent string"""
-
-        self.string = string
-        for parts in re.findall(self.UAREGEX, string):
-
-            name = parts[0].strip()
-            version = parts[2].strip() if parts[2] else None
-            comments = [c.strip() for c in parts[4].split(';')]
-
-            component = UserAgentComponent(
-                name=name,
-                version=version,
-                comments=comments
-                )
-            self.components[component.name] = component
+        """TODO: Implement this function"""
+        self.components = []
+        if not string:
+            return
+        
+        matches = self.UAREGEX.findall(string)
+        for match in matches:
+            name = match[0]
+            version = match[2] if match[2] else None
+            comment = match[4] if match[4] else None
+            
+            component = UserAgentComponent(name, version, comment)
+            self.components.append(component)
 
     def __repr__(self):
-        if self.maincomponent:
-            return '<UserAgent %s>' % self.maincomponent
-        else:
-            return '<UserAgent>'
+        """TODO: Implement this function"""
+        return f"UserAgent(components={self.components})"
 
     def __str__(self):
-        if self.maincomponent:
-            return str(self.maincomponent)
-        else:
-            return 'EmptyUserAgent'
+        """TODO: Implement this function"""
+        return ' '.join(str(component) for component in self.components)
