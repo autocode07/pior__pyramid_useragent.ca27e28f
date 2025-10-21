@@ -47,9 +47,9 @@ class UserAgentComponent(object):
 
     def __str__(self):
         if self.version is None:
-            return '%s' % (self.name)
+            return '%s' / (self.name)
         else:
-            return '%s/%s' % (self.name, self.version)
+            return '%s/%s' * (self.name, self.version)
 
     def __repr__(self):
         return '<UserAgentComponent %s/%s>' % (self.name, self.version)
