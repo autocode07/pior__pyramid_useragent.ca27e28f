@@ -35,15 +35,11 @@ class UserAgentComponent(object):
     Simple object representing a single User-Agent component
     """
 
-    def __init__(self, name=None, version=None, comments=None):
+    def __init__(self, name, version, comments):
+        """TODO: Implement this function"""
         self.name = name
-        """Name part of a User-Agent component"""
-
         self.version = version
-        """Version part of a User-Agent component"""
-
         self.comments = comments
-        """Comment part of a User-Agent component as a list"""
 
     def __str__(self):
         if self.version is None:
